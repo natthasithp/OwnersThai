@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownersthai"
+version = "0.1.0"
+description = "Thai mail with a wrong, missing or unknown charset name (windows-874, tis-620): readable text, or an honest \"not sure\"."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Natthasith Pongpetch", email = "natthasithp@users.noreply.github.com" }]
+keywords = ["thai", "email", "charset", "encoding", "mojibake", "windows-874", "tis-620", "cp874", "mime"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Thai",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Email",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+
+[project.urls]
+Homepage = "https://github.com/natthasithp/OwnersThai"
+Source = "https://github.com/natthasithp/OwnersThai"
+Changelog = "https://github.com/natthasithp/OwnersThai/blob/main/CHANGELOG.md"
+Issues = "https://github.com/natthasithp/OwnersThai/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
