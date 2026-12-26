@@ -109,7 +109,7 @@ subject, body and attachment name counted apart (108 in all).
 | mail-parser 4.17.0 | 51 | the same, falls back to UTF-8 |
 | imap-tools 1.17.2 | 54 | the same |
 | fast-mail-parser 0.10.0 | 59 | knows `windows-874`, believes wrong names |
-| **ownersthai 0.1.0** | 108 | |
+| **ownersthai** | 108 | |
 
 Charset detectors solve another part: they guess from bytes alone and do not know mails, headers or the sender's name.
 Dictionary words in random order, bytes named `iso-8859-1`, in % read right (each detector with UTF-8 and believable names handled first):
@@ -119,7 +119,7 @@ Dictionary words in random order, bytes named `iso-8859-1`, in % read right (eac
 | chardet 7.8.0, limited to Thai and western | 98.9 | 100 | 99.1 | 91.5 | a confidence, below 0.3 for nearly every single word |
 | charset-normalizer 3.5.3, limited the same way | 95.7 | 100 | 96.5 | 94.1 | no |
 | chardetng 0.3.5 with the hint `th` | 98.5 | 100 | 85.2 | 85.3 | yes or no |
-| **ownersthai 0.1.0** | 96.0 | 100 | 100 | 100 | yes, with the second reading |
+| **ownersthai** | 96.0 | 100 | 100 | 100 | yes, with the second reading |
 
 **If all you have is bytes without a name, chardet is a good choice too**: limited like this it is as good on Thai (98.9 % of single
 words, both), and it knows many more languages. Under a western name it finds more single Thai words, and spoils some western ones. ftfy repairs other mix-ups, not Thai. PyThaiNLP's `tis620_to_utf8` turns every

@@ -3,4 +3,4 @@
 from .reader import Reading, read_bytes, read_filename, read_header, read_part, register_codecs
 
 __all__ = ["Reading", "read_bytes", "read_header", "read_filename", "read_part", "register_codecs"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

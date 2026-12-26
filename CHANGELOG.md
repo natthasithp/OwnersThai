@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-26)
+
+- The blank at the end of an encoded word is kept when plain text follows without one (`=?utf-8?Q?Order_?=9` is `Order 9`); 0.1.0 dropped it.
+
 ## 0.1.0 (2026-12-26)
 
 First release.

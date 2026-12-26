@@ -142,7 +142,8 @@ def test_an_encoded_word_that_cannot_be_decoded_is_not_sure(value, text):
 @pytest.mark.parametrize("value, text", [
     ("Order for the\r\n long list", "Order for the long list"), ("Order\n\tnext", "Order next"), ("Order \r\n  next", "Order next"), ("ส้ม\r\n แมว", "ส้ม แมว"),
     ("a\r\n \r\n b", "a b"), ("=?utf-8?Q?Order_?= 123", "Order 123"), ("=?utf-8?Q?=E0=B8=81_?=\r\n plain", "ก plain"), ("Re: \r\n =?utf-8?Q?_a?=", "Re: a"),
-    ("=?utf-8?Q?Order_?=\r\n =?utf-8?Q?two?=", "Order two"), ("=?utf-8?Q?a=0D=0A_b?=", "a b"), ("a  b", "a  b"), ("(=?utf-8?Q?_a_?=)", "(a)"),
+    ("=?utf-8?Q?Order_?=\r\n =?utf-8?Q?two?=", "Order two"), ("=?utf-8?Q?a=0D=0A_b?=", "a b"), ("a  b", "a  b"), ("(=?utf-8?Q?_a_?=)", "( a )"), ("=?utf-8?Q?Order_?=9\r\n =?utf-8?Q?_kg?=", "Order 9 kg"), ("=?utf-8?Q?Order_?=x-9.pdf", "Order x-9.pdf"),
+    ("No.=?utf-8?Q?_9_?= =?utf-8?Q?kg_?= x", "No. 9 kg x"), ("=?utf-8?Q?Order_?=<a@example.com>", "Order <a@example.com>"),
     ("a =?utf-8?Q?b?= c", "a b c"), ("a\r\n", "a"), ("\r\n a", "a"), ("a\r\n\t", "a"), ("\r\n =?utf-8?Q?a?=\r\n ", "a"), (" a ", " a "), ("=?utf-8?Q?_a_?=", " a ")])
 def test_a_folded_header_is_one_line_without_doubled_blanks(value, text):
     assert read_header(value).text == text

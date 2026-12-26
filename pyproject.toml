@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ownersthai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Thai mail with a wrong, missing or unknown charset name (windows-874, tis-620): readable text, or an honest \"not sure\"."
 readme = "README.md"
 requires-python = ">=3.10"

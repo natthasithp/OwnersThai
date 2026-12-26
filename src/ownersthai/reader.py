@@ -252,7 +252,7 @@ def _one_line(got: Reading) -> Reading:
 
 
 def _trim(got: Reading, left: bool, right: bool) -> Reading:
-    """without the blank inside an encoded word, on the sides where plain text brings its own"""
+    """without the blank inside an encoded word, on the sides where the plain text beside it has its own"""
     def cut(text):
         text = text.lstrip() if left and text else text
         return text.rstrip() if right and text else text
@@ -289,7 +289,8 @@ def read_header(value, *, fallback: str = "cp1252") -> Reading:
             if not word:
                 got = Reading(piece)
             else:
-                got = _trim(read_bytes(piece, name, fallback=fallback), before is False, i + 1 < len(pieces) and pieces[i + 1][1] is None)
+                got = _trim(read_bytes(piece, name, fallback=fallback), before is False and parts[-1].text[-1:].isspace(),
+                            i + 1 < len(pieces) and pieces[i + 1][1] is None and pieces[i + 1][0][:1].isspace())
             ends = parts[-1].text[-1:] if parts else "", got.text[:1]
             if before and not word and ends[1] == "<" and not ends[0].isspace():     # name<address>
                 parts.append(Reading(" "))
